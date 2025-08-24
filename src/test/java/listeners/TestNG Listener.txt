@@ -1,0 +1,19 @@
+TestNG Listeners
+-----------------
+
+1) create test case
+2) create Listener class
+3) create xml file and include both test case and Listener class
+
+ To Establish a link  between test case and listener class we need to add one Tag in XML file that is 
+ 
+   <listeners>
+	 <listener class-name="listeners.ListenersConcept"/> 
+  </listeners>
+  
+  
+Now 2nd approach to link between test case and Listener class is using   @Listeners  Annotation, just mention   @Listeners Annotation in test script at the top
+along with provide this one        @Listeners(listeners.MyListeners.class)
+
+
+                     

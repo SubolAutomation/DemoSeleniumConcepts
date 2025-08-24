@@ -1,0 +1,70 @@
+
+dependsOnMethods={"method1","method2", "method3".....}
+---------------------------------------------------------------
+
+ void openApp()                      -----> If this method is passed then only login() will execute, if got failed then it will skip
+ {                                 
+    Assert.assertTrue(false);
+  }
+
+
+
+@Test(priority=2, dependsOnMethods = {"openApp"}) -----> Now this method will skip bcoz this method depend on openApp method and it will failed	
+ void login()                                           due to assertion
+ {
+	 Assert.assertTrue(true); 
+	 
+ }
+ 
+ 
+ Grouping
+ -----------------
+ 
+ loginByEmail ----sanity
+ loginByFacebook---sanity
+ loginByTwiter-----sanity
+ 
+ signupByEmail-----regression
+ signupByFacebook---regression
+ signupByTwitter----regression
+ 
+ 
+ paymentInRupees----  sanity, regression    (functional) 
+ paymentInDollers---  sanity, regression   (functional)
+ 
+ Note:Whenever  a method is belong to multiple groups for that method will give a different name called as functional 
+ 
+ To execute grouping methods we need xml file
+ 
+ 1)All sanity tests                 <include name="sanity"/>  
+                                
+ 2)All regression tests            <include name="regression"/>   
+                                      
+ 3)all sanity but not regression   <include name="sanity"/>
+		                           <exclude name="regression"></exclude>  
+		                           
+ 4)all regression but not sanity    <include name="regression"/>
+		                           <exclude name="sanity"></exclude>  
+    
+ 5)all methods which are belongs to both sanity & regression -------> <include name="functional"/>  
+    add functiional in payment method
+    @Test(priority=1, groups= {"sanity","regression","functional"})	
+    void paymentInRupees()
+    {  
+    }
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
